@@ -1,0 +1,7 @@
+Date,Type,Asset,Quantity,Total cost USD,Price per unit USD,Account
+2024-01-05,Buy,BTC,0.3,13500,,Old exchange
+2025-06-01,Buy,BTC,0.3,31500,,Old exchange
+2025-07-01,Receive,BTC,0.2,,,Hardware wallet
+2026-02-01,Buy,ETH,2,4200,,Sample Exchange
+2026-04-01,Staking reward,SOL,10,,120,Sample Exchange
+2026-05-20,Send,BTC,0.1,,,Old exchange

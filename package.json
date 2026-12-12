@@ -1,0 +1,13 @@
+{
+  "name": "basis-gap",
+  "private": true,
+  "type": "module",
+  "description": "BasisGap: a free in-browser checker for crypto sales on Form 1099-DA with no cost basis. Static site, no dependencies.",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "test": "node --test",
+    "serve": "node tools/serve.mjs",
+    "indexnow": "node tools/indexnow.mjs --all"
+  },
+  "engines": { "node": ">=20" }
+}

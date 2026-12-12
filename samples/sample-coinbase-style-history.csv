@@ -1,0 +1,12 @@
+Transactions
+User,sample-user,sample-id
+ID,Timestamp,Transaction Type,Asset,Quantity Transacted,Price Currency,Price at Transaction,Subtotal,Total (inclusive of fees and/or spread),Fees and/or Spread,Notes
+a1,2024-01-05 14:02:11 UTC,Buy,BTC,0.3,USD,$44000.00,$13200.00,$13500.00,$300.00,Bought 0.3 BTC for 13500 USD
+a2,2024-02-01 09:00:00 UTC,Deposit,USD,1000,USD,$1.00,$1000.00,$1000.00,$0.00,Deposit from bank
+a3,2025-06-01 10:00:00 UTC,Advanced Trade Buy,BTC,0.3,USD,$104000.00,$31200.00,$31500.00,$300.00,
+a4,2025-07-01 10:00:00 UTC,Receive,BTC,0.2,USD,$107000.00,,,,Received from an external wallet
+a5,2026-04-01 10:00:00 UTC,Staking Income,SOL,10,USD,$120.00,$1200.00,$1200.00,$0.00,
+a6,2026-04-02 10:00:00 UTC,Retail Staking Transfer,SOL,10,USD,$121.00,,,,
+a7,2026-05-20 10:00:00 UTC,Send,BTC,-0.1,USD,$100000.00,,,,Sent to a wallet
+a8,2026-06-01 10:00:00 UTC,Convert,ETH,-1,USD,$2500.00,$2500.00,$2500.00,$0.00,Converted 1 ETH to 2500 USDC
+a9,2026-06-02 10:00:00 UTC,Mystery Thing,BTC,0.01,USD,$100000.00,,,,
