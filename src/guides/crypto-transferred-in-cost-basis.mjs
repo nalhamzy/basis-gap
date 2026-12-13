@@ -15,7 +15,7 @@ export default {
 <li>If the broker does not use information you gave it, it treats coins transferred in as acquired on the date and time of the transfer. That is a date, not a basis.</li>
 <li>Box 12a on the 1099-DA shows how many of the units sold were transferred in, and 12b the transfer-in date.</li></ul>
 <h2>Your basis travels with the coins</h2>
-<p>Your basis is still what you paid when you first bought the coins, fees included. To prove it you need the history of the account they came from. Since January 1, 2025 the IRS applies first in, first out within each wallet or account, so the coins you sent are, by default, the oldest ones in the sending account.</p>
+<p>Your basis is still what you paid when you first bought the coins, fees included. To prove it you need the history of the account they came from. Since January 1, 2025 the IRS applies first in, first out within each wallet or account (<a href="/guides/wallet-by-wallet-crypto-cost-basis/">wallet-by-wallet basis</a>), so the coins you sent are, by default, the oldest ones in the sending account.</p>
 <h2>What to collect</h2>
 <ol class="list"><li>The transaction history of the account or wallet the coins came from, back to the purchase.</li>
 <li>The send and receive records, with dates and amounts, to show the coins are the same ones.</li>
@@ -28,6 +28,6 @@ export default {
     ['I lost the records from an old exchange. What can I do?', 'Ask the exchange for your history, even for a closed account. Bank and card statements can show what you paid. For anything you cannot support, ask a tax professional.'],
     ['What about coins I held before 2025?', 'Rev. Proc. 2024-28 let people allocate their leftover basis to each wallet or account as of January 1, 2025, with records showing the units, cost and dates. Its deadlines have passed for most people; ask a tax professional if you relied on it.'],
   ],
-  related: ['/', '/guides/form-1099-da-missing-cost-basis/', '/guides/form-8949-crypto-missing-basis/'],
+  related: ['/', '/guides/wallet-by-wallet-crypto-cost-basis/', '/guides/form-1099-da-missing-cost-basis/'],
   sources: [IRS.i1099da, IRS.rp2428, IRS.n2507, IRS.digital],
 };

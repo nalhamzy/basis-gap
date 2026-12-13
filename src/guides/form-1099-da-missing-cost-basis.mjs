@@ -24,7 +24,7 @@ ${table(['Sales made in', 'Basis in box 1g?'], [
 <p>The form's own instructions say that if box 1g is blank, "you will need to determine your basis based on your own books and records". If 1g shows any amount, including zero, that amount was reported to the IRS as your basis. A broker is told to enter zero only if the coin really had a basis of zero.</p>
 <h2>How to find the basis yourself</h2>
 <ol class="list"><li>Get the transaction history of every account the coins passed through, back to when you first bought them.</li>
-<li>For each sale, take the earliest units of that coin you still held in that account (first in, first out), unless you had picked specific units.</li>
+<li>For each sale, take the earliest units of that coin you still held in that account (first in, first out), unless you had picked specific units (<a href="/guides/crypto-specific-identification-2026/">how picking units works in 2026</a>).</li>
 <li>Basis is what you paid, including fees. For coins you got as staking rewards or other income, it is their dollar value when you received them.</li>
 <li>Moving coins between your own wallets is not a sale, but the basis moves with them: the receiving exchange does not know it.</li></ol>
 <p>The <a href="/">checker</a> does steps 2 and 3 for you from your files, in your browser.</p>

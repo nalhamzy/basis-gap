@@ -13,6 +13,7 @@ export const IRS = {
   f8949: ['Form 8949 (2025)', 'https://www.irs.gov/pub/irs-pdf/f8949.pdf', 'Box labels'],
   rp2428: ['Rev. Proc. 2024-28', 'https://www.irs.gov/pub/irs-drop/rp-24-28.pdf', 'Allocating old basis to each wallet or account'],
   n2507: ['Notice 2025-07', 'https://www.irs.gov/pub/irs-drop/n-25-07.pdf', 'First in, first out per account, and specific identification'],
+  faq2: ['IRS: Frequently asked questions on digital asset transactions (Part II, transactions from 2025)', 'https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions', 'FAQs 81 to 96: which units are sold, specific identification, standing orders'],
   digital: ['IRS: Digital assets', 'https://www.irs.gov/filing/digital-assets', 'Records to keep'],
   tc652: ['IRS Topic 652: Notice of underreported income, CP2000', 'https://www.irs.gov/taxtopics/tc652', 'What a CP2000 is'],
   cp2000: ['IRS: Understanding your CP2000 notice', 'https://www.irs.gov/individuals/understanding-your-cp2000-series-notice', 'Deadlines and how to reply'],
@@ -26,7 +27,7 @@ export function homePage(guides) {
     ['Why is the cost basis blank on my 1099-DA?', `For sales in 2025, brokers did not have to report basis at all. From 2026 they must report it only for "covered" coins: bought in that same account on or after January 1, 2026 and kept there. Coins you bought earlier, or moved in from another wallet or exchange, are "noncovered", and the basis box may be blank. <a href="/guides/form-1099-da-missing-cost-basis/">More on why</a>.`],
     ['What happens if I leave the basis blank?', 'The IRS gets your proceeds from the broker. Your return has to show the sale and the basis you can support from your own records. If your return and the forms do not match, the IRS can send a CP2000 notice proposing more tax. The gain figure above with a blank basis counted as $0 shows the worst case.'],
     ['Do you upload my files?', 'No. The checker runs in your browser. Your files are read on your device and never sent to us or anyone else. Close the tab and they are gone.'],
-    ['Which method does it use to match purchases to sales?', 'First in, first out within each asset: the earliest units you still hold are treated as sold first. That is the IRS default when you did not pick specific units. If you told your broker to use another method, your broker\'s figures win.'],
+    ['Which method does it use to match purchases to sales?', 'First in, first out within each asset: the earliest units you still hold are treated as sold first. Since 2025 the IRS default applies inside each wallet or account, so load the history of the account the sale came from (and of any account the coins were moved in from), not every account you have. <a href="/guides/wallet-by-wallet-crypto-cost-basis/">Why</a>. If you told your broker to use another method, your broker\'s figures win (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>).'],
     ['Does it file my taxes?', `No. It checks one form against your records and shows what to enter on Form 8949. To file, use your tax software or a tax professional.`],
   ];
   const body = `<h1>Your 1099-DA has no cost basis. Find it.</h1>
