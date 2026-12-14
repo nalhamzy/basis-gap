@@ -119,6 +119,7 @@ export function privacyPage() {
 <p>When you choose or paste a file, your browser reads it and the checker works on it in memory. It is not uploaded, not saved and not sent to us or anyone else. Closing or reloading the page clears it. The CSV you download is made on your device.</p>
 <h2>What we receive</h2>
 <p>Like any website, the company that hosts these pages receives standard request logs (IP address, browser type, the page asked for). We do not combine them with anything else. There is no analytics script and no advertising cookie.</p>
+<p>If you click a marked partner link, you leave this site. The partner (for example a tax software company) may then set its own cookie so it can credit us for the referral; that is covered by their privacy policy, not ours.</p>
 <h2>Paid links</h2>
 <p>Links marked as paid go to the seller's own site, which has its own privacy policy.</p>
 <h2>Contact</h2>

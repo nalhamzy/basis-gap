@@ -32,9 +32,12 @@ test('the browser gets the same maths file the tests use, and only calls what it
   for (const f of ['sample-1099-da.csv', 'sample-records.csv', 'template-1099-da.csv', 'template-records.csv']) assert.ok(fs.existsSync(path.join(out, 'assets', f)), f);
 });
 
-test('money is off by default: no sponsored links, no ad or analytics scripts', () => {
+test('money is off by default: no sponsored links unless PARTNER_LINKS is set (then always marked paid); never ad or analytics scripts', () => {
+  const partnersOn = Boolean(process.env.PARTNER_LINKS && process.env.PARTNER_LINKS !== '{}');
   for (const pg of result.pages) {
-    assert.ok(!pg.html.includes('rel="sponsored'), pg.path);
+    if (!partnersOn) assert.ok(!pg.html.includes('rel="sponsored'), pg.path);
+    for (const a of pg.html.matchAll(/<a [^>]*data-partner=[^>]*>/g)) assert.ok(a[0].includes('rel="sponsored nofollow noopener"'), pg.path);
+    if (pg.html.includes('data-partner=')) assert.ok(pg.html.includes('Paid link'), pg.path);
     assert.ok(!/googletagmanager|adsbygoogle|google-analytics|<script[^>]+src="https?:/.test(pg.html), pg.path);
   }
 });
