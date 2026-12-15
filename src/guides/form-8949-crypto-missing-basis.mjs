@@ -5,6 +5,7 @@ export default {
   slug: 'form-8949-crypto-missing-basis',
   order: 2,
   published: '2026-12-12',
+  updated: '2026-12-15',
   title: 'Form 8949 for Crypto With No Basis: Boxes H and K',
   description: 'How to report a 1099-DA sale with a blank cost basis on Form 8949: boxes G to L, proceeds in column (d), your basis in column (e), and when code B applies.',
   h1: 'Form 8949 for crypto sales with no cost basis',
@@ -25,7 +26,7 @@ ${table(['Box', 'Use it for'], [
 <li><b>Column (e), cost or other basis:</b> for a box H or K sale with no basis on the form, enter your own basis: what you paid, including fees and other costs of buying.</li>
 <li>If the form reported a basis (box G or J), enter that basis in column (e) even if it is wrong, and correct it in column (g).</li></ul>
 <h2>When the reported basis is wrong: code B</h2>
-<p>The IRS table for columns (f) and (g) uses code B when the basis in box 1g is incorrect:</p>
+<p>The IRS table for columns (f) and (g) uses code B when the basis in box 1g is incorrect (a worked example: <a href="/guides/1099-da-zero-cost-basis/">a 1099-DA that shows $0</a>):</p>
 ${table(['Box', 'Column (e)', 'Column (g)'], [
     ['H or K (basis not reported)', 'The correct basis', '-0-'],
     ['G or J (basis reported)', 'The basis shown on the form', 'The adjustment that corrects it'],
@@ -38,6 +39,6 @@ ${table(['Box', 'Column (e)', 'Column (g)'], [
     ['What if one sale used coins I held for different lengths of time?', 'Split it into a short-term line and a long-term line. The checker marks these sales H+K.'],
     ['What about crypto sales with no 1099-DA at all?', 'Use box I (short-term) or L (long-term). Foreign exchanges may not send a form, but the sales still go on your return.'],
   ],
-  related: ['/', '/guides/form-1099-da-codes-g-h-j-k-y/', '/guides/cp2000-crypto-missing-basis/'],
+  related: ['/', '/guides/form-1099-da-codes-g-h-j-k-y/', '/guides/1099-da-zero-cost-basis/', '/guides/cp2000-crypto-missing-basis/'],
   sources: [IRS.i8949, IRS.f8949, IRS.i1099da, IRS.understand],
 };

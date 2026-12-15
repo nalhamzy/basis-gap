@@ -1,7 +1,7 @@
 # BasisGap
 
 A free checker for crypto sales on Form 1099-DA that have no cost basis. It reads the form and the
-user's own purchase history **in the browser** (nothing uploaded), matches lots first in, first out,
+user's own purchase history **in the browser** (nothing uploaded), matches lots first in, first out account by account (the IRS rule from 2025; a pooled view is kept only to compare),
 and shows the overstated gain and the Form 8949 box for each sale. Plus broker pages and guides,
 each fact sourced.
 

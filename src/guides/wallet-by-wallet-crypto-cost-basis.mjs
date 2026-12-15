@@ -15,6 +15,7 @@ export default {
   slug: 'wallet-by-wallet-crypto-cost-basis',
   order: 6,
   published: '2026-12-13',
+  updated: '2026-12-15',
   title: 'Wallet-by-Wallet Crypto Cost Basis: The 2025 Rule',
   description: 'Since 2025 crypto basis is tracked per wallet or account, not across all of them. What Rev. Proc. 2024-28 allowed, its deadlines, and a worked example.',
   h1: 'Wallet-by-wallet cost basis: what changed in 2025',
@@ -57,7 +58,7 @@ ${table(['Method', 'Deadline in the revenue procedure'], [
 <li>For each sale, start from the coins in the account it came from, oldest first, unless you picked specific units the way the rules allow (see <a href="/guides/crypto-specific-identification-2026/">specific identification in 2026</a>).</li>
 <li>For coins that arrived by transfer, carry the cost from the account they came from (see <a href="/guides/crypto-transferred-in-cost-basis/">transferred coins</a>).</li>
 <li>Keep the records. The IRS says you must keep records "sufficient to establish the positions taken" on your return (${a(FAQ, 'IRS FAQ 95')}).</li></ol>
-<p>In the <a href="/">checker</a>, load the 1099-DA from one broker with the history of that same account, plus the history of any account the coins were moved in from. It matches oldest first across all the history you load, so adding unrelated accounts mixes them back into one pile.</p>`;
+<p>The <a href="/">checker</a> follows this rule. Load the 1099-DA, then the history of each wallet or account as its own file (or one file with an Account column). Each sale on the form uses only the coins held in the account it came from, oldest acquired first, and coins moved in from a wallet you loaded keep their cost and purchase date. In the example above it gives the ${usd0(LOTS.exchange.cost)} basis. A pooled view is there to compare with the old habit, marked as not the rule since 2025. For a 1099-DA that shows a basis of $0 rather than a blank, see <a href="/guides/1099-da-zero-cost-basis/">1099-DA with a $0 cost basis</a>.</p>`;
   },
   faq: [
     ['Does wallet by wallet apply to my 2024 sales?', 'The regulation applies to acquisitions and dispositions on or after January 1, 2025 (Notice 2025-07, section 2). Sales before that come under the earlier IRS guidance, the virtual currency FAQs. If you are unsure how you treated them, ask a tax professional.'],

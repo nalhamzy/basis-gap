@@ -183,6 +183,7 @@ const INCOME = /\b(staking|reward|rewards|income|interest|learning|airdrop|minin
 const BUY = /\b(buy|bought|purchase)\b/;
 const TRANSFER_IN = /\b(receive|received|deposit|transfer in|incoming)\b/;
 const OUT = /\b(sell|sold|send|sent|withdraw|withdrawal|convert|transfer out|spend|payment)\b/;
+const SEND = /\b(send|sent|withdraw|withdrawal|transfer out)\b/;
 const FIAT = new Set(['USD', 'EUR', 'GBP', 'CAD', 'AUD']);
 
 /** What a record row is: 'buy' | 'income' | 'transfer' (in) | 'out' | 'internal' | 'unknown'. No type column = a buy. */
@@ -197,15 +198,23 @@ export function classify(type) {
   return 'unknown';
 }
 
+/** What an outgoing row is: 'send' (coins moved out, maybe to your own wallet) or 'dispose' (sold, converted, spent). */
+export function outKind(type) {
+  return SEND.test(norm(type)) && !/\b(sell|sold|convert|spend|payment)\b/.test(norm(type)) ? 'send' : 'dispose';
+}
+
 /**
  * Turn your own records into purchase lots. Each lot: { asset, units, date, cost (USD, may be null), kind }.
  * kind: 'buy' (cost = total paid incl. fees), 'income' (basis = value when received), 'transfer' (cost unknown).
  * Sales, sends and converts are skipped (the 1099-DA already lists the sales), and so are cash rows
  * and moves inside one account (such as into staking). skipped counts each kind so the page can say so.
+ * outs lists the sales, sends and converts ({ asset, units, date, kind: 'send' | 'dispose', account }):
+ * the account-by-account match uses them to use up lots that left an account and to pair a send with
+ * the receive at the other end.
  */
 export function toLots(rows, map) {
   const get = (r, f) => (map[f] >= 0 ? r[map[f]] : '');
-  const lots = []; const skipped = { out: 0, internal: 0, unknown: 0, cash: 0, unreadable: 0 }; const unknownTypes = new Set();
+  const lots = []; const outs = []; const skipped = { out: 0, internal: 0, unknown: 0, cash: 0, unreadable: 0 }; const unknownTypes = new Set();
   for (const r of rows) {
     const asset = assetKey(get(r, 'asset'));
     const qty = parseMoney(get(r, 'units'));
@@ -213,7 +222,8 @@ export function toLots(rows, map) {
     if (!asset || qty === null || qty === 0 || date === null || date === 'various') { skipped.unreadable++; continue; }
     if (FIAT.has(asset)) { skipped.cash++; continue; }
     const kind = classify(get(r, 'type'));
-    if (kind === 'out' || kind === 'internal') { skipped[kind]++; continue; }
+    if (kind === 'out') { skipped.out++; outs.push({ asset, units: Math.abs(qty), date, kind: outKind(get(r, 'type')), account: get(r, 'account') }); continue; }
+    if (kind === 'internal') { skipped.internal++; continue; }
     if (kind === 'unknown') { skipped.unknown++; unknownTypes.add(get(r, 'type')); continue; }
     let cost = parseMoney(get(r, 'cost'));
     const price = parseMoney(get(r, 'price'));
@@ -223,7 +233,8 @@ export function toLots(rows, map) {
     lots.push({ asset, units: Math.abs(qty), date, cost, kind, account: get(r, 'account') });
   }
   lots.sort((a, b) => a.date - b.date);
-  return { lots, skipped, unknownTypes: [...unknownTypes].slice(0, 6) };
+  outs.sort((a, b) => a.date - b.date);
+  return { lots, outs, skipped, unknownTypes: [...unknownTypes].slice(0, 6) };
 }
 
 // ---------- matching ----------
@@ -236,46 +247,172 @@ export function isLongTerm(acquired, sold) {
   return sold > anniversary;
 }
 
+/** Account names are matched without case or outer spaces. A row with no account name belongs to account ''. */
+export const accountKey = (a) => String(a ?? '').trim().toLowerCase();
+
+/** Accounts found in your records, in order of first appearance: [{ key, name, rows }]. */
+export function accountsOf(lots, outs = []) {
+  const m = new Map();
+  for (const x of [...lots, ...outs]) {
+    const k = accountKey(x.account);
+    if (!m.has(k)) m.set(k, { key: k, name: String(x.account ?? '').trim() || '(no account name)', rows: 0 });
+    m.get(k).rows++;
+  }
+  return [...m.values()];
+}
+
 /**
- * Reconcile sales against lots, first in first out, per asset, in date order.
- * Every sale uses up units from the earliest lots acquired on or before its sale date. For sales the
- * form already gives a basis, the form's basis is kept (and the lots are still used up, so later sales
- * don't reuse them). For a missing or zero basis, the matched lots give an estimate.
+ * Best guess at which account in your records the 1099-DA came from: the one holding the most of the
+ * coins sold on the form (first one wins a tie). The page lets you change it.
+ */
+export function guessSaleAccount(sales, lots) {
+  const sold = new Set(sales.map((s) => s.asset));
+  const seen = new Map();
+  for (const l of lots) {
+    const k = accountKey(l.account);
+    if (!seen.has(k)) seen.set(k, new Set());
+    if (sold.has(l.asset)) seen.get(k).add(l.asset);
+  }
+  let best = '', n = -1;
+  for (const [k, set] of seen) if (set.size > n) { best = k; n = set.size; }
+  return best;
+}
+
+/**
+ * Pair each receive (a 'transfer' lot) with the send at the other end: same coin, a different account,
+ * sent from 1 day after to 7 days before the receive, and the units received equal to the units sent or
+ * up to 2% fewer (a network fee). Closest date wins; a send is used once. Returns Map(lot index -> out index).
+ */
+export function linkTransfers(lots, outs) {
+  const used = new Set(); const links = new Map();
+  lots.forEach((l, i) => {
+    if (l.kind !== 'transfer') return;
+    let best = -1, bestGap = Infinity;
+    outs.forEach((o, j) => {
+      if (used.has(j) || o.kind !== 'send' || o.asset !== l.asset || accountKey(o.account) === accountKey(l.account)) return;
+      const gap = l.date - o.date;
+      if (gap < -DAY || gap > 7 * DAY) return;
+      if (l.units > o.units * (1 + 1e-9) || l.units < o.units * 0.98) return;
+      if (Math.abs(gap) < bestGap) { best = j; bestGap = Math.abs(gap); }
+    });
+    if (best >= 0) { used.add(best); links.set(i, best); }
+  });
+  return links;
+}
+
+/** Fill in the result fields for one sale from the lot pieces it used. */
+function settle(s, parts) {
+  let est = null, covered = 0;
+  if (s.units > 0 && parts.length) {
+    const known = parts.filter((p) => p.cost !== null);
+    covered = known.reduce((t, p) => t + p.units, 0) / s.units;
+    if (known.length) est = known.reduce((t, p) => t + p.cost, 0);
+  }
+  let basisUsed, basisSource;
+  if (s.basisStatus === 'reported') { basisUsed = s.basis; basisSource = 'form'; }
+  else if (est !== null && covered >= 0.9999) { basisUsed = est; basisSource = 'records'; }
+  else if (est !== null) { basisUsed = est; basisSource = 'partial'; }
+  else { basisUsed = s.basisStatus === 'zero' ? 0 : null; basisSource = 'none'; }
+  return { ...s, parts, est, covered, basisUsed, basisSource };
+}
+
+const bySaleDate = (a, b) => (typeof a.sold === 'number' ? a.sold : 9e15) - (typeof b.sold === 'number' ? b.sold : 9e15) || a.id - b.id;
+
+/**
+ * Reconcile the 1099-DA sales against your lots, first in, first out.
+ *
+ * Default: account by account, the IRS rule for sales from January 1, 2025 (Treas. Reg. 1.1012-1(j),
+ * Notice 2025-07 section 2, Rev. Proc. 2024-28 section 2, IRS digital asset FAQs 86, 87 and 92).
+ * A sale uses only units held in the account the 1099-DA came from (opts.saleAccount, or a guess), the
+ * earliest acquired first, whenever they arrived in that account. Every account keeps its own books:
+ * sends, sales and converts in your records use up that account's lots (sales and converts in the
+ * 1099-DA account are skipped, because the form already lists them). A receive paired with a send from
+ * another account you loaded (linkTransfers) carries over the cost and acquisition dates of the units
+ * the send used up; units received beyond what that account held, or a receive with no pair, have no
+ * known cost.
+ *
+ * opts.pooled = true: the old habit, every lot of a coin in one pile whatever the account. Not the rule
+ * for sales from 2025; kept only to compare.
+ *
+ * For sales the form already gives a basis, the form's basis is kept (and the lots are still used up, so
+ * later sales don't reuse them). For a missing or zero basis, the matched lots give an estimate.
  * Returns sales with: est (estimated basis or null), covered (0..1 share of units matched to a known cost),
  * parts (lot pieces: {date, units, cost|null, kind}), basisUsed, basisSource ('form' | 'records' | 'partial' | 'none').
  */
-export function reconcile(sales, lots, { consumeReported = true } = {}) {
-  const pool = new Map();
-  for (const l of lots) { if (!pool.has(l.asset)) pool.set(l.asset, []); pool.get(l.asset).push({ ...l, left: l.units }); }
-  const order = [...sales].sort((a, b) => (typeof a.sold === 'number' ? a.sold : 9e15) - (typeof b.sold === 'number' ? b.sold : 9e15) || a.id - b.id);
+export function reconcile(sales, lots, opts = {}) {
+  const { pooled = false, outs = [], consumeReported = true } = opts;
+  const order = [...sales].sort(bySaleDate);
   const res = new Map();
-  for (const s of order) {
-    const needs = s.basisStatus !== 'reported';
-    const q = pool.get(s.asset) || [];
-    let want = s.units;
-    const parts = [];
-    if (want && want > 0 && (needs || consumeReported)) {
-      for (const lot of q) {
-        if (want <= 1e-12) break;
-        if (lot.left <= 1e-12) continue;
-        if (typeof s.sold === 'number' && lot.date > s.sold) break;
-        const take = Math.min(lot.left, want);
-        lot.left -= take; want -= take;
-        parts.push({ date: lot.date, units: take, cost: lot.cost === null ? null : (lot.cost * take) / lot.units, kind: lot.kind });
+  const wants = (s) => s.units && s.units > 0 && (s.basisStatus !== 'reported' || consumeReported);
+
+  if (pooled) {
+    const pool = new Map();
+    for (const l of lots) { if (!pool.has(l.asset)) pool.set(l.asset, []); pool.get(l.asset).push({ ...l, left: l.units }); }
+    for (const s of order) {
+      const parts = [];
+      let want = s.units;
+      if (wants(s)) {
+        for (const lot of pool.get(s.asset) || []) {
+          if (want <= 1e-12) break;
+          if (lot.left <= 1e-12) continue;
+          if (typeof s.sold === 'number' && lot.date > s.sold) break;
+          const take = Math.min(lot.left, want);
+          lot.left -= take; want -= take;
+          parts.push({ date: lot.date, units: take, cost: lot.cost === null ? null : (lot.cost * take) / lot.units, kind: lot.kind });
+        }
       }
+      res.set(s.id, settle(s, parts));
     }
-    let est = null, covered = 0;
-    if (s.units > 0 && parts.length) {
-      const known = parts.filter((p) => p.cost !== null);
-      covered = known.reduce((t, p) => t + p.units, 0) / s.units;
-      if (known.length) est = known.reduce((t, p) => t + p.cost, 0);
+    return sales.map((s) => res.get(s.id));
+  }
+
+  const home = opts.saleAccount != null ? accountKey(opts.saleAccount) : guessSaleAccount(sales, lots);
+  const books = new Map(); // account -> asset -> lots sorted by acquisition date
+  const queue = (acct, asset) => {
+    if (!books.has(acct)) books.set(acct, new Map());
+    const b = books.get(acct);
+    if (!b.has(asset)) b.set(asset, []);
+    return b.get(asset);
+  };
+  const put = (acct, lot) => { const q = queue(acct, lot.asset); q.push(lot); q.sort((a, b) => a.date - b.date || a.avail - b.avail); };
+  const takeFrom = (acct, asset, units, when) => {
+    const parts = []; let want = units;
+    for (const lot of queue(acct, asset)) {
+      if (want <= 1e-12) break;
+      if (lot.left <= 1e-12 || lot.avail > when) continue;
+      const take = Math.min(lot.left, want);
+      lot.left -= take; want -= take;
+      parts.push({ date: lot.date, units: take, cost: lot.cost === null ? null : (lot.cost * take) / lot.units, kind: lot.kind });
     }
-    let basisUsed, basisSource;
-    if (s.basisStatus === 'reported') { basisUsed = s.basis; basisSource = 'form'; }
-    else if (est !== null && covered >= 0.9999) { basisUsed = est; basisSource = 'records'; }
-    else if (est !== null) { basisUsed = est; basisSource = 'partial'; }
-    else { basisUsed = s.basisStatus === 'zero' ? 0 : null; basisSource = 'none'; }
-    res.set(s.id, { ...s, parts, est, covered, basisUsed, basisSource });
+    return { parts, short: Math.max(0, want) };
+  };
+
+  const links = linkTransfers(lots, outs);
+  const pairOf = new Map([...links].map(([i, j]) => [j, i]));
+  const events = [];
+  lots.forEach((l, i) => {
+    if (links.has(i)) return; // arrives with its send
+    events.push({ t: l.date, p: 0, run: () => put(accountKey(l.account), { ...l, avail: l.date, left: l.units }) });
+  });
+  outs.forEach((o, j) => {
+    const from = accountKey(o.account);
+    if (from === home && o.kind === 'dispose') return; // on the 1099-DA already
+    events.push({ t: o.date, p: 1, run: () => {
+      const { parts, short } = takeFrom(from, o.asset, o.units, o.date);
+      if (!pairOf.has(j)) return;
+      const l = lots[pairOf.get(j)];
+      const to = accountKey(l.account), ratio = l.units / o.units, avail = Math.max(o.date, l.date);
+      for (const p of parts) put(to, { asset: l.asset, date: p.date, avail, units: p.units * ratio, left: p.units * ratio, cost: p.cost === null ? null : p.cost * ratio, kind: p.kind });
+      if (short > 1e-12) put(to, { asset: l.asset, date: l.date, avail, units: short * ratio, left: short * ratio, cost: null, kind: 'transfer' });
+    } });
+  });
+  order.forEach((s, k) => events.push({ t: typeof s.sold === 'number' ? s.sold : 9e15, p: 2, k, sale: s }));
+  events.sort((a, b) => a.t - b.t || a.p - b.p || (a.k ?? 0) - (b.k ?? 0));
+  for (const e of events) {
+    if (!e.sale) { e.run(); continue; }
+    const s = e.sale;
+    const parts = wants(s) ? takeFrom(home, s.asset, s.units, e.t).parts : [];
+    res.set(s.id, settle(s, parts));
   }
   return sales.map((s) => res.get(s.id));
 }

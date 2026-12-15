@@ -7,7 +7,7 @@ import { BROKERS } from './brokers.mjs';
 export const IRS = {
   i1099da: ['Instructions for Form 1099-DA (2026)', 'https://www.irs.gov/instructions/i1099da', 'Boxes, covered and noncovered assets, the Form 8949 codes'],
   i1099da25: ['Instructions for Form 1099-DA (2025)', 'https://www.irs.gov/pub/irs-prior/i1099da--2025.pdf', 'No basis required for 2025 sales'],
-  f1099da: ['Form 1099-DA (2026)', 'https://www.irs.gov/pub/irs-pdf/f1099da.pdf', 'Box labels'],
+  f1099da: ['Form 1099-DA (2026)', 'https://www.irs.gov/pub/irs-pdf/f1099da.pdf', 'Box labels and the Instructions for Recipient'],
   understand: ['IRS: Understanding your Form 1099-DA', 'https://www.irs.gov/node/153206', 'What to do with the form, and corrections'],
   i8949: ['Instructions for Form 8949 (2025)', 'https://www.irs.gov/pub/irs-pdf/i8949.pdf', 'Boxes G to L, columns (d) and (e), code B'],
   f8949: ['Form 8949 (2025)', 'https://www.irs.gov/pub/irs-pdf/f8949.pdf', 'Box labels'],
@@ -27,7 +27,7 @@ export function homePage(guides) {
     ['Why is the cost basis blank on my 1099-DA?', `For sales in 2025, brokers did not have to report basis at all. From 2026 they must report it only for "covered" coins: bought in that same account on or after January 1, 2026 and kept there. Coins you bought earlier, or moved in from another wallet or exchange, are "noncovered", and the basis box may be blank. <a href="/guides/form-1099-da-missing-cost-basis/">More on why</a>.`],
     ['What happens if I leave the basis blank?', 'The IRS gets your proceeds from the broker. Your return has to show the sale and the basis you can support from your own records. If your return and the forms do not match, the IRS can send a CP2000 notice proposing more tax. The gain figure above with a blank basis counted as $0 shows the worst case.'],
     ['Do you upload my files?', 'No. The checker runs in your browser. Your files are read on your device and never sent to us or anyone else. Close the tab and they are gone.'],
-    ['Which method does it use to match purchases to sales?', 'First in, first out within each asset: the earliest units you still hold are treated as sold first. Since 2025 the IRS default applies inside each wallet or account, so load the history of the account the sale came from (and of any account the coins were moved in from), not every account you have. <a href="/guides/wallet-by-wallet-crypto-cost-basis/">Why</a>. If you told your broker to use another method, your broker\'s figures win (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>).'],
+    ['Which method does it use to match purchases to sales?', `First in, first out, account by account. Since January 1, 2025 the IRS applies the basis rules inside each wallet or account, not across everything you own (<a href="${IRS.rp2428[1]}" rel="noopener">Rev. Proc. 2024-28, section 2</a>; <a href="${IRS.faq2[1]}" rel="noopener">IRS FAQs 86, 87 and 92</a>). So each 1099-DA sale uses only the coins held in the account the form came from, the earliest acquired first. Coins you moved in from another wallet keep their cost and purchase date if you load that wallet's history too. A pooled view (every account as one pile) is there to compare, clearly marked; it is not the rule for 2025 and later. <a href="/guides/wallet-by-wallet-crypto-cost-basis/">Why</a>. If you told your broker to use another method, your broker's figures win (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>).`],
     ['Does it file my taxes?', `No. It checks one form against your records and shows what to enter on Form 8949. To file, use your tax software or a tax professional.`],
   ];
   const body = `<h1>Your 1099-DA has no cost basis. Find it.</h1>
@@ -70,10 +70,15 @@ export function howPage() {
 <p>We look for the form's own columns: box 1b (name of the asset), 1c (units), 1d (date acquired), 1e (date sold), 1f (proceeds), 1g (cost or other basis), the "Applicable checkbox on Form 8949" code, box 9 (noncovered) and box 12a (units transferred in). Exports that use other names (Quantity, Cost basis, Sale date) are matched too, and you can pick any column by hand. Lines that are totals are skipped.</p>
 <p>A blank box 1g is treated as <b>missing</b>. Any amount in 1g, including $0, is treated as <b>reported to the IRS</b>, because the IRS instructions say so. A $0 that looks wrong is flagged for you to check.</p>
 <h2>2. Reading your records</h2>
-<p>Each row of your history becomes a lot: a buy (cost = total paid, fees included), a reward or staking income (basis = the dollar value when received, which you should already have reported as income), or a transfer in (cost unknown until you add the account it came from). Sales, sends, converts, cash deposits and moves inside one account are skipped.</p>
-<h2>3. Matching lots to sales</h2>
-<p>Sales are taken in date order. Each one uses up the earliest units of the same asset bought on or before its sale date: first in, first out. A lot used by one sale is never used again. Sales whose basis the form already reports also use up lots, so a later sale does not reuse them.</p>
-<p>Since 2025 the IRS applies first in, first out <b>within each wallet or account</b>, not across everything you own. The checker matches across all the records you load. If you load one account at a time, the results follow the per-account rule. If you load several together, treat the result as an estimate and check it against each account.</p>
+<p>Load one file per wallet or account, or one file with an Account column. A file with no Account column counts as one account, named after the file.</p>
+<p>Each row of your history becomes a lot: a buy (cost = total paid, fees included), a reward or staking income (basis = the dollar value when received, which you should already have reported as income), or a transfer in. Sends, sales and converts are kept to follow coins out of each account. Cash deposits and moves inside one account (such as into staking) are skipped.</p>
+<h2>3. Matching lots to sales, account by account</h2>
+<p>Since January 1, 2025 the IRS rule is wallet by wallet: the regulation (Treas. Reg. §1.1012-1(j)) "applies to all acquisitions and dispositions of digital assets on or after January 1, 2025" (<a href="${IRS.n2507[1]}" rel="noopener">Notice 2025-07, section 2</a>), and the identification rules apply "to units held within a single wallet or account" (<a href="${IRS.rp2428[1]}" rel="noopener">Rev. Proc. 2024-28, section 2</a>). So the checker keeps separate books for each account:</p>
+<ul class="list"><li>Each 1099-DA sale uses only the coins held in the account the form came from. The checker guesses which account that is (the one holding the coins sold on the form) and you can change it.</li>
+<li>Inside that account, the earliest units acquired are sold first, "regardless of the date on which any such units were transferred into the wallet" (<a href="${IRS.faq2[1]}" rel="noopener">IRS FAQs 86, 87 and 92</a>). A lot used by one sale is never used again. Sales whose basis the form already reports also use up lots, so a later sale does not reuse them.</li>
+<li>Sends out of an account use up that account's earliest lots. A receive is paired with a send of the same coin from another account you loaded, sent up to 7 days before (or a day after, for time zones), with the same number of units or up to 2% fewer (a network fee). The units received keep the cost and purchase dates of the units the send used up. Coins used to pay a transfer fee are a disposal of their own (<a href="${IRS.faq2[1]}" rel="noopener">IRS FAQ 81</a>); the checker leaves their share of the cost out and does not report that disposal.</li>
+<li>A receive with no matching send, or units beyond what the sending account held, have no known cost. The checker says how many.</li></ul>
+<p>A pooled view, every account as one pile, is there to compare with the old habit. It is marked as not the rule for 2025 and later. The checker does not apply the one-time Rev. Proc. 2024-28 allocation of pre-2025 basis; if you made one, your own allocation decides (<a href="/guides/wallet-by-wallet-crypto-cost-basis/">wallet-by-wallet basis</a>).</p>
 <h2>4. The totals</h2>
 ${table(['Figure', 'How it is worked out'], [
     ['Gain if a blank basis counts as $0', 'Proceeds minus the basis on the form, with every blank basis as zero. The worst case if nothing backs up your basis'],
@@ -87,7 +92,7 @@ ${table(['Figure', 'How it is worked out'], [
 <ul class="list"><li>It does not handle specific identification, wash sales, NFTs or stablecoin totals.</li><li>A convert (one coin for another) creates a new lot of the coin you received; add that lot to your records by hand for now.</li><li>It does not file anything or replace tax software or a tax professional.</li></ul>
 ${NOT_ADVICE}
 <h2>Sources</h2>
-${sources([IRS.i1099da, IRS.i1099da25, IRS.i8949, IRS.n2507, IRS.rp2428, IRS.understand])}
+${sources([IRS.i1099da, IRS.i1099da25, IRS.i8949, IRS.n2507, IRS.rp2428, IRS.faq2, IRS.understand])}
 <p class="small muted">Read on ${CHECKED}. Found a mistake? Write to <a href="mailto:${SITE.contact}">${SITE.contact}</a>.</p>`;
   return { path, title, description, h1: 'How the checker works', html: page({ path, title, description, body, nav: path }) };
 }

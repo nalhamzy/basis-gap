@@ -57,6 +57,13 @@ test('every guide cites at least one irs.gov source and is linked from the hub a
   }
 });
 
+test('links inside the checker script point at pages that exist', () => {
+  const known = new Set(result.pages.map((p) => p.path));
+  const links = [...read('assets/app.js').matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]).filter((h) => !h.startsWith('/assets/'));
+  assert.ok(links.length >= 3);
+  for (const h of links) assert.ok(known.has(h), `app.js links to missing page ${h}`);
+});
+
 test('every page with JSON-LD parses', () => {
   for (const pg of result.pages) {
     const m = pg.html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

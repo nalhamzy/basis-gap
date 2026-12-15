@@ -122,7 +122,7 @@ ${b.where}
 ${b.export}
 ${b.notes?.length ? `<h2>Worth knowing</h2><ul class="list">${b.notes.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
 <h2>Check it</h2>
-<p>Open the <a href="/">checker</a>, load the ${b.name} 1099-DA in step 1 and your purchase history in step 2, from ${b.name} and from every wallet or exchange the coins came from. Nothing is uploaded.</p>
+<p>Open the <a href="/">checker</a>, load the ${b.name} 1099-DA in step 1 and your purchase history in step 2: one file from ${b.name} and one from each wallet or exchange the coins came from. Each sale is matched only against the coins held in your ${b.name} account, the IRS rule since 2025. Nothing is uploaded.</p>
 <p class="small muted">${b.name} is a trademark of its owner. ${SITE.name} is not affiliated with ${b.name}. Facts on this page were read from ${b.name}'s own help pages on ${b.checked}; they can change.</p>
 ${faqHtml(faq)}
 ${partners('To finish a full return with every wallet and exchange in one place, tax software such as')}

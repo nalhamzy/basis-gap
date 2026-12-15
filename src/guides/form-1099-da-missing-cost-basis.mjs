@@ -5,6 +5,7 @@ export default {
   slug: 'form-1099-da-missing-cost-basis',
   order: 1,
   published: '2026-12-12',
+  updated: '2026-12-15',
   title: '1099-DA Cost Basis Blank? Why, and What to Do',
   description: 'Why the cost basis box (1g) on your crypto Form 1099-DA is blank, which coins are covered or noncovered, and how to find the basis from your own records.',
   h1: 'Why the cost basis on your 1099-DA is blank',
@@ -21,7 +22,7 @@ ${table(['Sales made in', 'Basis in box 1g?'], [
 <ul class="list"><li>Coins bought before January 1, 2026.</li><li>Coins transferred in from another wallet or exchange, even if you bought them in 2026.</li><li>Coins the broker was not holding for you when you got them.</li></ul>
 <p>So if you moved coins between exchanges, or bought before 2026, expect blank boxes. Box 12a shows how many of the units sold had been transferred in, and 12b the date they arrived.</p>
 <h2>Blank is not the same as zero</h2>
-<p>The form's own instructions say that if box 1g is blank, "you will need to determine your basis based on your own books and records". If 1g shows any amount, including zero, that amount was reported to the IRS as your basis. A broker is told to enter zero only if the coin really had a basis of zero.</p>
+<p>The form's own instructions say that if box 1g is blank, "you will need to determine your basis based on your own books and records". If 1g shows any amount, including zero, that amount was reported to the IRS as your basis. A broker is told to enter zero only if the coin really had a basis of zero. If yours shows $0 and you paid more, see <a href="/guides/1099-da-zero-cost-basis/">what to do about a $0 cost basis</a>.</p>
 <h2>How to find the basis yourself</h2>
 <ol class="list"><li>Get the transaction history of every account the coins passed through, back to when you first bought them.</li>
 <li>For each sale, take the earliest units of that coin you still held in that account (first in, first out), unless you had picked specific units (<a href="/guides/crypto-specific-identification-2026/">how picking units works in 2026</a>).</li>
@@ -35,6 +36,6 @@ ${table(['Sales made in', 'Basis in box 1g?'], [
     ['Can my broker fill in the basis for coins I transferred in?', 'Some brokers let you tell them what you paid for coins you moved in. If the broker relied on what you told it, box 8 on the form is checked. Otherwise the basis is yours to work out.'],
     ['My form is wrong. Who fixes it?', 'Ask the broker for a corrected form. The IRS says it cannot correct a 1099-DA for you.'],
   ],
-  related: ['/', '/guides/form-8949-crypto-missing-basis/', '/guides/crypto-transferred-in-cost-basis/'],
+  related: ['/', '/guides/how-to-read-form-1099-da/', '/guides/form-8949-crypto-missing-basis/', '/guides/crypto-transferred-in-cost-basis/'],
   sources: [IRS.i1099da, IRS.i1099da25, IRS.f1099da, IRS.understand],
 };
