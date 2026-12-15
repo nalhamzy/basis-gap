@@ -123,12 +123,16 @@ export function privacyPage() {
 <h2>Your files</h2>
 <p>When you choose or paste a file, your browser reads it and the checker works on it in memory. It is not uploaded, not saved and not sent to us or anyone else. Closing or reloading the page clears it. The CSV you download is made on your device.</p>
 <h2>What we receive</h2>
-<p>Like any website, the company that hosts these pages receives standard request logs (IP address, browser type, the page asked for). We do not combine them with anything else. There is no analytics script and no advertising cookie.</p>
+<p>Like any website, the company that hosts these pages receives standard request logs (IP address, browser type, the page asked for). We do not combine them with anything else.</p>
+<h2>Google Analytics</h2>
+<p>We use Google Analytics to count visits: which pages are viewed, the rough country and the type of device. We don't sell data. In the EU, UK and Switzerland it runs without analytics cookies. Outside those places Google Analytics may set its own cookies (named _ga) to tell a returning visitor from a new one. Advertising features and Google signals are off, and there are no advertising cookies.</p>
+<p>Google Analytics never sees your files. The checker sends it nothing: no file contents, file names, account names, coin names, dates or amounts, and no results. It only learns which page was opened and ordinary page events, such as scrolling down or clicking a link to another site.</p>
+<p>Google's own use of this data is described at <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites that use its services</a> and in its <a href="https://policies.google.com/privacy" rel="noopener">privacy policy</a>. To stop Google Analytics on every site, use Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out browser add-on</a>, or block or clear cookies in your browser; the checker works the same either way.</p>
 <p>If you click a marked partner link, you leave this site. The partner (for example a tax software company) may then set its own cookie so it can credit us for the referral; that is covered by their privacy policy, not ours.</p>
 <h2>Paid links</h2>
 <p>Links marked as paid go to the seller's own site, which has its own privacy policy.</p>
 <h2>Contact</h2>
-<p><a href="mailto:${SITE.contact}">${SITE.contact}</a>. Last updated ${CHECKED}.</p>`;
+<p><a href="mailto:${SITE.contact}">${SITE.contact}</a>. Last updated 2026-12-15.</p>`;
   return { path, title, description, h1: 'Privacy', html: page({ path, title, description, body }) };
 }
 

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { GA_SNIPPET } from '../src/analytics.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = process.argv[2] || path.join(root, 'dist', 'checker-single.html');
@@ -15,6 +16,7 @@ let app = fs.readFileSync(path.join(root, 'assets', 'app.js'), 'utf8')
   .replace("import * as B from './basis.js';", `const B = await import('data:text/javascript;base64,${basis}');`);
 app = `const __S = ${JSON.stringify(samples)};\nconst fetch = async (u) => ({ text: async () => __S[u] });\n${app}`;
 html = html
+  .replace(GA_SNIPPET, '') // a file opened from disk is never counted
   .replace('<link rel="modulepreload" href="/assets/basis.js">\n<script type="module" src="/assets/app.js"></script>\n', '')
   .replace('</body>', `<script type="module">${app.replace(/<\/script/g, '<\\/script')}</script>\n</body>`);
 fs.writeFileSync(out, html);

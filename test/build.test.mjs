@@ -6,6 +6,7 @@ import path from 'node:path';
 import { build } from '../src/build.mjs';
 import * as B from '../src/basis.mjs';
 import { SITE } from '../src/config.mjs';
+import { GA_SNIPPET } from '../src/analytics.mjs';
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'basisgap-'));
 const result = await build({ out, quiet: true });
@@ -32,14 +33,35 @@ test('the browser gets the same maths file the tests use, and only calls what it
   for (const f of ['sample-1099-da.csv', 'sample-records.csv', 'template-1099-da.csv', 'template-records.csv']) assert.ok(fs.existsSync(path.join(out, 'assets', f)), f);
 });
 
-test('money is off by default: no sponsored links unless PARTNER_LINKS is set (then always marked paid); never ad or analytics scripts', () => {
+test('money is off by default: no sponsored links unless PARTNER_LINKS is set (then always marked paid); never ad scripts', () => {
   const partnersOn = Boolean(process.env.PARTNER_LINKS && process.env.PARTNER_LINKS !== '{}');
   for (const pg of result.pages) {
     if (!partnersOn) assert.ok(!pg.html.includes('rel="sponsored'), pg.path);
     for (const a of pg.html.matchAll(/<a [^>]*data-partner=[^>]*>/g)) assert.ok(a[0].includes('rel="sponsored nofollow noopener"'), pg.path);
     if (pg.html.includes('data-partner=')) assert.ok(pg.html.includes('Paid link'), pg.path);
-    assert.ok(!/googletagmanager|adsbygoogle|google-analytics|<script[^>]+src="https?:/.test(pg.html), pg.path);
+    assert.ok(!/adsbygoogle|googlesyndication|doubleclick/.test(pg.html), pg.path);
   }
+});
+
+test('every page has the studio Google Analytics tag exactly once, and no other external script', () => {
+  for (const pg of [...result.pages, { path: '/404.html', html: read('404.html') }]) {
+    assert.equal(pg.html.split(GA_SNIPPET).length, 2, `${pg.path}: GA tag missing or doubled`);
+    assert.ok(pg.html.indexOf(GA_SNIPPET) < pg.html.indexOf('</head>'), pg.path);
+    assert.deepEqual([...new Set(pg.html.match(/\bG-[A-Z0-9]{6,}\b/g))], ['G-LGG5NC67BR'], pg.path);
+    const external = [...pg.html.matchAll(/<script[^>]+src="(https?:[^"]*)"/g)].map((m) => m[1]);
+    assert.deepEqual(external, ['https://www.googletagmanager.com/gtag/js?id=G-LGG5NC67BR'], pg.path);
+    assert.ok(!/google-analytics\.com|\bUA-\d/.test(pg.html), pg.path);
+  }
+});
+
+test('Google Analytics gets no user data: the checker never calls gtag, so file contents, names and numbers stay on the device', () => {
+  const app = read('assets/app.js');
+  assert.ok(!/gtag|dataLayer|google|analytics/i.test(app));
+  assert.ok(!/location\.(hash|search|href)\s*=|history\.(push|replace)State/.test(app), 'the checker must not put anything in the page URL');
+  assert.ok(!/<form\b/i.test(app), 'no <form>: GA form events must have nothing to see');
+  const privacy = read('privacy/index.html');
+  assert.ok(privacy.includes('Google Analytics never sees your files'));
+  assert.ok(privacy.includes('https://tools.google.com/dlpage/gaoptout'));
 });
 
 test('nothing is sent anywhere: the checker script has no network call except its own sample files', () => {

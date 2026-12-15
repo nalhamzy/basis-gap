@@ -1,3 +1,4 @@
+import { GA_SNIPPET } from './analytics.mjs';
 import { CHECKED, MONEY, SITE } from './config.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -100,7 +101,7 @@ ${SITE.gscToken && o.path === '/' ? `<meta name="google-site-verification" conte
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#1d4f7a">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<style>${CSS}</style>
+${GA_SNIPPET}<style>${CSS}</style>
 ${o.tool ? '<link rel="modulepreload" href="/assets/basis.js">\n<script type="module" src="/assets/app.js"></script>\n' : ''}${o.jsonld ? `<script type="application/ld+json">${JSON.stringify(o.jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}</head>
 <body>
 <a class="skip" href="#main">Skip to the checker</a>
