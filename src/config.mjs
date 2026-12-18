@@ -10,7 +10,7 @@ export const SITE = {
 };
 
 /** Date the form rules on the site were last checked against IRS pages. */
-export const CHECKED = '2026-12-12';
+export const CHECKED = '2026-12-18';
 
 /** The tax year whose forms people are filing in the coming season. */
 export const TAX_YEAR = 2026;

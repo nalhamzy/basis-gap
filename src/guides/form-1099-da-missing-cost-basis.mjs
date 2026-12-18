@@ -5,7 +5,7 @@ export default {
   slug: 'form-1099-da-missing-cost-basis',
   order: 1,
   published: '2026-12-12',
-  updated: '2026-12-15',
+  updated: '2026-12-18',
   title: '1099-DA Cost Basis Blank? Why, and What to Do',
   description: 'Why the cost basis box (1g) on your crypto Form 1099-DA is blank, which coins are covered or noncovered, and how to find the basis from your own records.',
   h1: 'Why the cost basis on your 1099-DA is blank',
@@ -28,6 +28,7 @@ ${table(['Sales made in', 'Basis in box 1g?'], [
 <li>For each sale, take the earliest units of that coin you still held in that account (first in, first out), unless you had picked specific units (<a href="/guides/crypto-specific-identification-2026/">how picking units works in 2026</a>).</li>
 <li>Basis is what you paid, including fees. For coins you got as staking rewards or other income, it is their dollar value when you received them.</li>
 <li>Moving coins between your own wallets is not a sale, but the basis moves with them: the receiving exchange does not know it.</li></ol>
+<p>Form not here yet? <a href="/guides/when-do-1099-da-forms-come-out/">When 1099-DA forms come out</a> has the 2027 dates.</p>
 <p>The <a href="/">checker</a> does steps 2 and 3 for you from your files, in your browser.</p>
 <h2>Where it goes on your return</h2>
 <p>A sale on a 1099-DA without a reported basis goes on Form 8949 in box H (short-term) or K (long-term), with your own basis in column (e). See <a href="/guides/form-8949-crypto-missing-basis/">Form 8949 for crypto with no basis</a>.</p>`,

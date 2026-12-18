@@ -15,7 +15,7 @@ export default {
   slug: 'wallet-by-wallet-crypto-cost-basis',
   order: 6,
   published: '2026-12-13',
-  updated: '2026-12-15',
+  updated: '2026-12-18',
   title: 'Wallet-by-Wallet Crypto Cost Basis: The 2025 Rule',
   description: 'Since 2025 crypto basis is tracked per wallet or account, not across all of them. What Rev. Proc. 2024-28 allowed, its deadlines, and a worked example.',
   h1: 'Wallet-by-wallet cost basis: what changed in 2025',
@@ -55,7 +55,7 @@ ${table(['Method', 'Deadline in the revenue procedure'], [
 <p>For most people these dates have passed. If you meet the rules but miss a requirement, you "cannot rely on the safe harbor", and that "may result in the assessment of additional tax, penalties, and interest" (${a(RP, 'section 5.03')}). The revenue procedure does not spell out a fallback for someone who held coins in several places and made no allocation. If that is you, <b>ask a tax professional</b> how to treat the basis.</p>
 <h2>What to do for your 2025 and 2026 sales</h2>
 <ol class="list"><li>Keep one history per wallet or account. Do not merge them into one pile.</li>
-<li>For each sale, start from the coins in the account it came from, oldest first, unless you picked specific units the way the rules allow (see <a href="/guides/crypto-specific-identification-2026/">specific identification in 2026</a>).</li>
+<li>For each sale, start from the coins in the account it came from, oldest first, unless you picked specific units by the time of the sale (for broker-held coins, your own dated records count through December 31, 2026; see <a href="/guides/crypto-specific-identification-2026/">specific identification in 2026</a>).</li>
 <li>For coins that arrived by transfer, carry the cost from the account they came from (see <a href="/guides/crypto-transferred-in-cost-basis/">transferred coins</a>).</li>
 <li>Keep the records. The IRS says you must keep records "sufficient to establish the positions taken" on your return (${a(FAQ, 'IRS FAQ 95')}).</li></ol>
 <p>The <a href="/">checker</a> follows this rule. Load the 1099-DA, then the history of each wallet or account as its own file (or one file with an Account column). Each sale on the form uses only the coins held in the account it came from, oldest acquired first, and coins moved in from a wallet you loaded keep their cost and purchase date. In the example above it gives the ${usd0(LOTS.exchange.cost)} basis. A pooled view is there to compare with the old habit, marked as not the rule since 2025. For a 1099-DA that shows a basis of $0 rather than a blank, see <a href="/guides/1099-da-zero-cost-basis/">1099-DA with a $0 cost basis</a>.</p>`;

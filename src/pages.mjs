@@ -4,15 +4,20 @@ import { NOT_ADVICE, page, partners, table } from './layout.mjs';
 import { cards, faqHtml, faqLd, sources } from './parts.mjs';
 import { BROKERS } from './brokers.mjs';
 
+// The plain irs.gov addresses (/instructions/i1099da, /pub/irs-pdf/f1099da.pdf) moved on to the 2027 edition in
+// late 2026. The forms people file in early 2027 are the 2026 ones, so link the dated copies.
 export const IRS = {
-  i1099da: ['Instructions for Form 1099-DA (2026)', 'https://www.irs.gov/instructions/i1099da', 'Boxes, covered and noncovered assets, the Form 8949 codes'],
+  i1099da: ['Instructions for Form 1099-DA (2026)', 'https://www.irs.gov/pub/irs-prior/i1099da--2026.pdf', 'Boxes, covered and noncovered assets, the Form 8949 codes'],
   i1099da25: ['Instructions for Form 1099-DA (2025)', 'https://www.irs.gov/pub/irs-prior/i1099da--2025.pdf', 'No basis required for 2025 sales'],
-  f1099da: ['Form 1099-DA (2026)', 'https://www.irs.gov/pub/irs-pdf/f1099da.pdf', 'Box labels and the Instructions for Recipient'],
+  f1099da: ['Form 1099-DA (2026)', 'https://www.irs.gov/pub/irs-prior/f1099da--2026.pdf', 'Box labels and the Instructions for Recipient'],
   understand: ['IRS: Understanding your Form 1099-DA', 'https://www.irs.gov/node/153206', 'What to do with the form, and corrections'],
   i8949: ['Instructions for Form 8949 (2025)', 'https://www.irs.gov/pub/irs-pdf/i8949.pdf', 'Boxes G to L, columns (d) and (e), code B'],
   f8949: ['Form 8949 (2025)', 'https://www.irs.gov/pub/irs-pdf/f8949.pdf', 'Box labels'],
   rp2428: ['Rev. Proc. 2024-28', 'https://www.irs.gov/pub/irs-drop/rp-24-28.pdf', 'Allocating old basis to each wallet or account'],
   n2507: ['Notice 2025-07', 'https://www.irs.gov/pub/irs-drop/n-25-07.pdf', 'First in, first out per account, and specific identification'],
+  n2620: ['Notice 2026-20', 'https://www.irs.gov/pub/irs-drop/n-26-20.pdf', 'Relief for picking units in your own records, extended through December 31, 2026'],
+  p1099: ['Publication 1099 (2026): General Instructions for Certain Information Returns', 'https://www.irs.gov/pub/irs-pdf/p1099.pdf', 'When statements are due to you, and extensions'],
+  p509: ['Publication 509 (2027): Tax Calendars', 'https://www.irs.gov/pub/irs-pdf/p509.pdf', 'The 2027 dates and holidays'],
   faq2: ['IRS: Frequently asked questions on digital asset transactions (Part II, transactions from 2025)', 'https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions', 'FAQs 81 to 96: which units are sold, specific identification, standing orders'],
   digital: ['IRS: Digital assets', 'https://www.irs.gov/filing/digital-assets', 'Records to keep'],
   tc652: ['IRS Topic 652: Notice of underreported income, CP2000', 'https://www.irs.gov/taxtopics/tc652', 'What a CP2000 is'],
@@ -27,7 +32,7 @@ export function homePage(guides) {
     ['Why is the cost basis blank on my 1099-DA?', `For sales in 2025, brokers did not have to report basis at all. From 2026 they must report it only for "covered" coins: bought in that same account on or after January 1, 2026 and kept there. Coins you bought earlier, or moved in from another wallet or exchange, are "noncovered", and the basis box may be blank. <a href="/guides/form-1099-da-missing-cost-basis/">More on why</a>.`],
     ['What happens if I leave the basis blank?', 'The IRS gets your proceeds from the broker. Your return has to show the sale and the basis you can support from your own records. If your return and the forms do not match, the IRS can send a CP2000 notice proposing more tax. The gain figure above with a blank basis counted as $0 shows the worst case.'],
     ['Do you upload my files?', 'No. The checker runs in your browser. Your files are read on your device and never sent to us or anyone else. Close the tab and they are gone.'],
-    ['Which method does it use to match purchases to sales?', `First in, first out, account by account. Since January 1, 2025 the IRS applies the basis rules inside each wallet or account, not across everything you own (<a href="${IRS.rp2428[1]}" rel="noopener">Rev. Proc. 2024-28, section 2</a>; <a href="${IRS.faq2[1]}" rel="noopener">IRS FAQs 86, 87 and 92</a>). So each 1099-DA sale uses only the coins held in the account the form came from, the earliest acquired first. Coins you moved in from another wallet keep their cost and purchase date if you load that wallet's history too. A pooled view (every account as one pile) is there to compare, clearly marked; it is not the rule for 2025 and later. <a href="/guides/wallet-by-wallet-crypto-cost-basis/">Why</a>. If you told your broker to use another method, your broker's figures win (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>).`],
+    ['Which method does it use to match purchases to sales?', `First in, first out, account by account. Since January 1, 2025 the IRS applies the basis rules inside each wallet or account, not across everything you own (<a href="${IRS.rp2428[1]}" rel="noopener">Rev. Proc. 2024-28, section 2</a>; <a href="${IRS.faq2[1]}" rel="noopener">IRS FAQs 86, 87 and 92</a>). So each 1099-DA sale uses only the coins held in the account the form came from, the earliest acquired first. Coins you moved in from another wallet keep their cost and purchase date if you load that wallet's history too. A pooled view (every account as one pile) is there to compare, clearly marked; it is not the rule for 2025 and later. <a href="/guides/wallet-by-wallet-crypto-cost-basis/">Why</a>. If you picked other units by the time of the sale, with your broker or (through December 31, 2026) in your own records, those units decide instead (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>); the checker does not apply that choice.`],
     ['Does it file my taxes?', `No. It checks one form against your records and shows what to enter on Form 8949. To file, use your tax software or a tax professional.`],
   ];
   const body = `<h1>Your 1099-DA has no cost basis. Find it.</h1>
@@ -89,10 +94,10 @@ ${table(['Figure', 'How it is worked out'], [
 <h2>5. The Form 8949 box</h2>
 <p>Basis reported to the IRS: box G (held one year or less) or J (more than one year). Not reported: box H or K. The holding period comes from the form's code if it has one, otherwise from the dates of the lots matched. A sale made from lots of both ages is split into two lines (H+K). Long term means held more than one year.</p>
 <h2>What it does not do</h2>
-<ul class="list"><li>It does not handle specific identification, wash sales, NFTs or stablecoin totals.</li><li>A convert (one coin for another) creates a new lot of the coin you received; add that lot to your records by hand for now.</li><li>It does not file anything or replace tax software or a tax professional.</li></ul>
+<ul class="list"><li>It does not handle <a href="/guides/crypto-specific-identification-2026/">specific identification</a>, wash sales, NFTs or stablecoin totals.</li><li>A convert (one coin for another) creates a new lot of the coin you received; add that lot to your records by hand for now.</li><li>It does not file anything or replace tax software or a tax professional.</li></ul>
 ${NOT_ADVICE}
 <h2>Sources</h2>
-${sources([IRS.i1099da, IRS.i1099da25, IRS.i8949, IRS.n2507, IRS.rp2428, IRS.faq2, IRS.understand])}
+${sources([IRS.i1099da, IRS.i1099da25, IRS.i8949, IRS.n2507, IRS.n2620, IRS.rp2428, IRS.faq2, IRS.understand])}
 <p class="small muted">Read on ${CHECKED}. Found a mistake? Write to <a href="mailto:${SITE.contact}">${SITE.contact}</a>.</p>`;
   return { path, title, description, h1: 'How the checker works', html: page({ path, title, description, body, nav: path }) };
 }

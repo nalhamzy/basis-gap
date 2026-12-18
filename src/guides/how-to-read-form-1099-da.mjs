@@ -21,6 +21,7 @@ export default {
   slug: 'how-to-read-form-1099-da',
   order: 8,
   published: '2026-12-15',
+  updated: '2026-12-18',
   title: 'How to Read Form 1099-DA: Every Box Explained',
   description: 'Form 1099-DA box by box: what each box shows, which ones go on Form 8949, and what a blank box 1g, code Y or a checked box 9 means for your crypto sales.',
   h1: 'How to read Form 1099-DA, box by box',
@@ -88,6 +89,6 @@ ${table(['Form 8949 column', 'Enter'], [
     ['Box 1g is blank. Is my basis zero?', 'No. A blank box means no basis was reported, and you work it out from your own records. Only an entry in the box, including $0, was reported to the IRS as your basis.'],
     ['Why does my form show code Y?', 'The broker uses Y when it cannot tell whether the sale belongs in box H or box K because the holding period is unknown. Your purchase dates decide.'],
   ],
-  related: ['/guides/form-1099-da-codes-g-h-j-k-y/', '/guides/1099-da-zero-cost-basis/', '/guides/form-8949-crypto-missing-basis/', '/guides/form-1099-da-missing-cost-basis/'],
+  related: ['/guides/when-do-1099-da-forms-come-out/', '/guides/form-1099-da-codes-g-h-j-k-y/', '/guides/1099-da-zero-cost-basis/', '/guides/form-8949-crypto-missing-basis/', '/guides/form-1099-da-missing-cost-basis/'],
   sources: [IRS.f1099da, IRS.i1099da, IRS.i8949, IRS.understand],
 };
