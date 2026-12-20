@@ -10,6 +10,7 @@ export default {
   slug: 'when-do-1099-da-forms-come-out',
   order: 10,
   published: '2026-12-18',
+  updated: '2026-12-20',
   title: 'When Do 1099-DA Forms Come Out? 2027 Dates',
   description: 'Brokers must send the 2026 Form 1099-DA by February 16, 2027. The other dates, why a form can be late or never come, and what to do without one.',
   h1: 'When do 1099-DA forms come out in 2027?',
@@ -41,7 +42,7 @@ ${table(['Reason', 'What the IRS says'], [
 <h2>What to do now</h2>
 <ol class="list"><li><b>Download the full history</b> of every account and wallet you used, back to when you first bought the coins. You do not need the form for this, and it is the slow part.</li>
 <li><b>Find coins you moved between accounts.</b> Their basis is the likeliest to be blank (<a href="/guides/crypto-transferred-in-cost-basis/">transferred coins</a>).</li>
-<li><b>Still selling in December?</b> Your own dated record of which units you sell counts only for sales through December 31, 2026 (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>).</li>
+<li><b>Still selling in December?</b> Your own dated record of which units you sell counts only for sales through December 31, 2026 (<a href="/guides/crypto-specific-identification-2026/">specific identification</a>). The <a href="/guides/crypto-year-end-tax-checklist/">year-end checklist</a> has the rest of what has to be done by then.</li>
 <li><b>Do a dry run.</b> Put your 2026 sales in the <a href="/assets/template-1099-da.csv">blank 1099-DA template</a> and load it with your history into the <a href="/">checker</a>. It shows which sales have no purchase behind them while there is time to find the records.</li>
 <li><b>When the form arrives,</b> load the real one and compare. Not sure what a box means? <a href="/guides/how-to-read-form-1099-da/">Every box explained</a>.</li></ol>
 <h2>If the form is late or wrong</h2>

@@ -93,4 +93,15 @@ test('every page with JSON-LD parses', () => {
   }
 });
 
+test('year-end checklist: the worked examples and the dates hold', () => {
+  const html = read('guides/crypto-year-end-tax-checklist/index.html');
+  const d = (x) => Date.parse(`${x}T00:00:00Z`);
+  // First in, first out sells the 2023 coin (3,000 - 1,600); picking the 2025 coin gives 3,000 - 4,300.
+  assert.ok(html.includes('a gain of $1,400, long-term') && html.includes('a loss of $1,300, long-term') && html.includes('$2,700 apart'));
+  for (const v of ['$9,000', '$2,000', '$7,000', '$3,000', '$4,000']) assert.ok(html.includes(`<td>${v}</td>`), v);
+  assert.equal(B.isLongTerm(d('2025-12-28'), d('2026-12-28')), false);
+  assert.equal(B.isLongTerm(d('2025-12-28'), d('2026-12-29')), true);
+  assert.ok(html.includes('it is not law'));
+});
+
 test.after(() => fs.rmSync(out, { recursive: true, force: true }));

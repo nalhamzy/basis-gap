@@ -26,7 +26,7 @@ export default {
   slug: 'crypto-specific-identification-2026',
   order: 7,
   published: '2026-12-13',
-  updated: '2026-12-18',
+  updated: '2026-12-20',
   title: 'Crypto Specific Identification in 2026: HIFO and FIFO',
   description: 'For 2026 sales you can still pick which coins you sold (HIFO or specific lots) in your own records, by the time of sale. Notice 2026-20 and an example.',
   h1: 'Picking which coins you sold: specific identification in 2026',
@@ -70,6 +70,7 @@ ${table(['Units sold', 'Basis', 'Total gain or loss', 'Short-term', 'Long-term']
 <li>If the exchange offers the method you want, set it there before your first 2027 sale.</li>
 <li>If you kept a standing order in your own records for 2026, save a dated copy with the year's transaction history.</li>
 <li>When the <a href="/guides/when-do-1099-da-forms-come-out/">1099-DA arrives in February</a>, compare its units and basis with your records.</li></ol>
+<p>Selling at a loss before the year ends, or getting records together? See the <a href="/guides/crypto-year-end-tax-checklist/">crypto year-end tax checklist</a>.</p>
 <p>The <a href="/">checker</a> uses first in, first out. If you identified other units in time, with your broker or in your own records, use those units for those sales.</p>`;
   },
   faq: [
@@ -78,6 +79,6 @@ ${table(['Units sold', 'Basis', 'Total gain or loss', 'Short-term', 'Long-term']
     ['I never wrote anything down in 2026. Can I pick lots now?', 'Not for sales already made. The identification has to exist by the date and time of the sale. Those sales are first in, first out within the account.'],
     ['Did the 2025 relief carry into 2026?', 'Yes. Notice 2026-20 extended the Notice 2025-07 relief through December 31, 2026.'],
   ],
-  related: ['/guides/when-do-1099-da-forms-come-out/', '/guides/wallet-by-wallet-crypto-cost-basis/', '/guides/form-8949-crypto-missing-basis/', '/guides/form-1099-da-missing-cost-basis/'],
+  related: ['/guides/crypto-year-end-tax-checklist/', '/guides/when-do-1099-da-forms-come-out/', '/guides/wallet-by-wallet-crypto-cost-basis/', '/guides/form-8949-crypto-missing-basis/', '/guides/form-1099-da-missing-cost-basis/'],
   sources: [IRS.n2620, IRS.faq2, IRS.n2507],
 };
