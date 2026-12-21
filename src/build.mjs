@@ -71,6 +71,7 @@ export async function build({ out = path.join(ROOT, 'dist'), quiet = false } = {
   fs.writeFileSync(path.join(out, '404.html'), notFound.html);
   fs.mkdirSync(path.join(out, 'assets'), { recursive: true });
   for (const f of fs.readdirSync(path.join(ROOT, 'assets'))) fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(out, 'assets', f));
+  fs.copyFileSync(path.join(ROOT, 'assets', 'favicon.ico'), path.join(out, 'favicon.ico')); // Googlebot asks for this path whatever the page says
   fs.copyFileSync(path.join(ROOT, 'src', 'basis.mjs'), path.join(out, 'assets', 'basis.js'));
   for (const f of fs.readdirSync(path.join(ROOT, 'samples'))) fs.copyFileSync(path.join(ROOT, 'samples', f), path.join(out, 'assets', f));
   fs.writeFileSync(path.join(out, 'assets', 'icon.svg'), BRAND_ICON);
