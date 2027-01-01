@@ -31,7 +31,7 @@ export const BROKERS = [
     ],
   },
   {
-    slug: 'kraken', name: 'Kraken', checked: '2026-12-12',
+    slug: 'kraken', name: 'Kraken', checked: '2027-01-01',
     card: 'Combined Form 1099; a missing basis does not mean $0',
     description: 'Kraken sends a Combined Form 1099 with your 1099-DA. What it reports, why the cost basis can be missing for transferred coins, and how to check it.',
     lede: 'Kraken sends a Combined Form 1099 (a 1099-DA plus a 1099-MISC). For 2025 the 1099-DA reports gross proceeds only; any gain or loss Kraken shows is an estimate that was not reported to the IRS.',
@@ -40,6 +40,7 @@ export const BROKERS = [
     notes: [
       'Kraken says the 2025 1099-DA "reports gross proceeds only, which are not the same as your gain or loss." It used first in, first out only to calculate and display an estimated basis and gain.',
       'For coins you moved in, Kraken may not have the acquisition details: "the cost basis may be missing, but that does not mean your basis is $0."',
+      'Kraken says its 1099-DA uses Coordinated Universal Time (UTC), 5 to 10 hours ahead of US time zones, so a late trade on December 31 can show as January 1 or land on the next year\'s form. It says you can report the trade in the correct year from your own records.',
       'Kraken says there is no minimum: even a very small sale is on the 1099-DA.',
       'Wrong name, tax ID, address, state or gross proceeds: contact Kraken support. A basis or gain that differs from your records does not need a corrected form; use your own records.',
       'US tax residents on a non-US Kraken entity do not get a 1099-DA; Kraken says they are reported under a different international framework.',
@@ -52,7 +53,7 @@ export const BROKERS = [
     ],
   },
   {
-    slug: 'robinhood', name: 'Robinhood', checked: '2026-12-12',
+    slug: 'robinhood', name: 'Robinhood', checked: '2027-01-01',
     card: 'Basis shown for information only in 2025; add basis for transfers',
     description: 'How to read the Robinhood crypto 1099-DA: proceeds reported to the IRS, basis for information only in 2025, and missing basis on coins you transferred in.',
     lede: 'Robinhood issues a 1099-DA for crypto sold on or after January 1, 2025; it replaces the 1099-B for crypto. For 2025 only gross proceeds went to the IRS. Any cost basis on the form was for your information.',
@@ -62,8 +63,8 @@ export const BROKERS = [
       'Quantity on the form can be the total of one coin sold in a day, and Date acquired can read "Various".',
       'For coins transferred in, Robinhood says "we won\'t have the cost basis because this information isn\'t sent when transferring crypto." You can add it from History, on the deposit marked as missing details. Once you do, that coin\'s tax lots are marked "customer-provided".',
       'For 2025 sales, Robinhood took added basis until January 14, 2026. Robinhood does not issue corrections for basis changes on the 2025 form, because the basis there was informational.',
-      'Robinhood says that for 2026 both proceeds and cost basis will be reported to you and the IRS, and that basis reporting will include transfers.',
-      'Crypto rewards of $600 or more go on a separate Form 1099-MISC.',
+      'Robinhood says that for 2026 both proceeds and cost basis will be reported to you and the IRS, and that basis reporting will include transfers. The IRS says a broker may not use purchase details that came from you to report basis to it (<a href="https://www.irs.gov/filing/frequently-asked-questions-about-broker-reporting" rel="noopener">broker reporting FAQ 7</a>), so check box 2 on your form to see whether the basis was reported.',
+      'For 2025, crypto rewards of $600 or more went on a separate Form 1099-MISC. For payments made in 2026 the IRS minimum for several kinds of income on that form rose to $2,000 (<a href="https://www.irs.gov/pub/irs-pdf/p1099.pdf" rel="noopener">Publication 1099</a>), so you may get no form. The rewards are income either way.',
     ],
     faq: [
       ['My Robinhood form shows a basis. Is it what the IRS has?', 'For 2025, no: Robinhood says only gross proceeds were reported to the IRS and the basis was for your information.'],
@@ -74,7 +75,7 @@ export const BROKERS = [
     ],
   },
   {
-    slug: 'crypto-com', name: 'Crypto.com', checked: '2026-12-12',
+    slug: 'crypto-com', name: 'Crypto.com', checked: '2027-01-01',
     card: 'No basis reported in 2025; forms sent by email',
     description: 'The Crypto.com 1099-DA for 2025 reports no cost basis. How the form is delivered, what other 1099s you may get, and how to find your basis yourself.',
     lede: 'Crypto.com may send three forms: a 1099-DA for digital asset sales, a 1099-MISC for rewards and a 1099-B for traded contracts. For 2025 it chose not to report cost basis.',
@@ -82,7 +83,7 @@ export const BROKERS = [
     export: `<p>You can download your transaction history from the app for step 2 of the checker. Put the 1099-DA sales in step 1, using the <a href="/assets/template-1099-da.csv">blank template</a> if you only have a PDF.</p>`,
     notes: [
       'Crypto.com says it chose "not to report cost basis information during this transitional period to avoid any unintended error." Every sale on the 2025 form needs your own basis.',
-      'Rewards of $600 or more go on a separate 1099-MISC; that income also sets the basis of the coins you received.',
+      'For 2025, rewards of $600 or more went on a separate 1099-MISC. For payments made in 2026 the IRS minimum for several kinds of income on that form rose to $2,000 (<a href="https://www.irs.gov/pub/irs-pdf/p1099.pdf" rel="noopener">Publication 1099</a>), so you may get no form. The rewards are income either way. That income also sets the basis of the coins you received.',
     ],
     faq: [],
     sources: [
@@ -90,7 +91,7 @@ export const BROKERS = [
     ],
   },
   {
-    slug: 'venmo', name: 'Venmo', checked: '2026-12-12',
+    slug: 'venmo', name: 'Venmo', checked: '2027-01-01',
     card: '1099-DA plus a gain/loss statement with basis where known',
     description: 'Venmo sends a 1099-DA for crypto sold in your Venmo wallet, with a transaction summary and gain/loss statement. How to use them to check your basis.',
     lede: 'Beginning with tax year 2025, Venmo sends Form 1099-DA if you sold or exchanged crypto in your Venmo wallet. It also gives you a transactions summary and a year-end gain/loss statement.',

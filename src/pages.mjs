@@ -16,6 +16,7 @@ export const IRS = {
   rp2428: ['Rev. Proc. 2024-28', 'https://www.irs.gov/pub/irs-drop/rp-24-28.pdf', 'Allocating old basis to each wallet or account'],
   n2507: ['Notice 2025-07', 'https://www.irs.gov/pub/irs-drop/n-25-07.pdf', 'First in, first out per account, and specific identification'],
   n2620: ['Notice 2026-20', 'https://www.irs.gov/pub/irs-drop/n-26-20.pdf', 'Relief for picking units in your own records, extended through December 31, 2026'],
+  n2533: ['Notice 2025-33', 'https://www.irs.gov/pub/irs-drop/n-25-33.pdf', 'Backup withholding relief for 2025 and 2026 sales, and what is left of it in 2027'],
   p1099: ['Publication 1099 (2026): General Instructions for Certain Information Returns', 'https://www.irs.gov/pub/irs-pdf/p1099.pdf', 'When statements are due to you, and extensions'],
   p509: ['Publication 509 (2027): Tax Calendars', 'https://www.irs.gov/pub/irs-pdf/p509.pdf', 'The 2027 dates and holidays'],
   faq2: ['IRS: Frequently asked questions on digital asset transactions (Part II, transactions from 2025)', 'https://www.irs.gov/individuals/international-taxpayers/frequently-asked-questions-on-digital-asset-transactions', 'FAQs 81 to 96: which units are sold, specific identification, standing orders'],

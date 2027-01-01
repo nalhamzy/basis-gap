@@ -5,7 +5,7 @@ export default {
   slug: 'form-8949-crypto-missing-basis',
   order: 2,
   published: '2026-12-12',
-  updated: '2026-12-18',
+  updated: '2027-01-01',
   title: 'Form 8949 for Crypto With No Basis: Boxes H and K',
   description: 'How to report a 1099-DA sale with a blank cost basis on Form 8949: boxes G to L, proceeds in column (d), your basis in column (e), and when code B applies.',
   h1: 'Form 8949 for crypto sales with no cost basis',
@@ -35,13 +35,13 @@ ${table(['Box', 'Column (e)', 'Column (g)'], [
 <h2>When your lots are not the broker's lots</h2>
 <p>For 2026 sales you may have picked units in your own records under Notice 2026-20. The broker can still report the basis of different units: the notice says the date and basis on the form "may not match" yours (<a href="${IRS.n2620[1]}" rel="noopener">Notice 2026-20, section 2</a>). It does not say how to show the difference on Form 8949. The table above is the general rule for a reported basis that is not the correct one; check with your tax software or a professional before you use it for this case. <a href="/guides/crypto-specific-identification-2026/">How picking units works in 2026</a>.</p>
 <h2>Is the 2026 form different?</h2>
-<p>The IRS draft of the 2026 Form 8949 keeps the same six digital asset boxes, G to L. The final 2026 form was not out when this page was checked; look at <a href="https://www.irs.gov/forms-pubs/about-form-8949" rel="noopener">the IRS Form 8949 page</a> before you file.</p>
+<p>The IRS drafts of the 2026 <a href="https://www.irs.gov/pub/irs-dft/f8949--dft.pdf" rel="noopener">Form 8949</a> and its <a href="https://www.irs.gov/pub/irs-dft/i8949--dft.pdf" rel="noopener">instructions</a> keep the same six digital asset boxes, G to L, and the same code B rules. The final 2026 form was not out when we checked on January 1, 2027; look at <a href="https://www.irs.gov/forms-pubs/about-form-8949" rel="noopener">the IRS Form 8949 page</a> before you file.</p>
 <h2>Many sales? Use a statement</h2>
 <p>Instead of one row per sale, you can attach a statement with the same columns and put one summary row per broker on Form 8949, with code M in column (f). The <a href="/">checker's</a> CSV export has one row per sale with the proceeds, your basis and the box.</p>`,
   faq: [
     ['Can I skip Form 8949 and put totals on Schedule D?', 'Only when the 1099-DA shows the basis was reported to the IRS, nothing needs adjusting and the Ordinary box is not checked. A form with blank basis never qualifies.'],
     ['What if one sale used coins I held for different lengths of time?', 'Split it into a short-term line and a long-term line. The checker marks these sales H+K.'],
-    ['What about crypto sales with no 1099-DA at all?', 'Use box I (short-term) or L (long-term). Foreign exchanges may not send a form, but the sales still go on your return.'],
+    ['What about crypto sales with no 1099-DA at all?', 'Use box I (short-term) or L (long-term). Foreign exchanges may not send a form, but the sales still go on your return. <a href="/guides/no-1099-da-received/">Steps and a worked example</a>.'],
   ],
   related: ['/', '/guides/form-1099-da-codes-g-h-j-k-y/', '/guides/1099-da-zero-cost-basis/', '/guides/cp2000-crypto-missing-basis/'],
   sources: [IRS.i8949, IRS.f8949, IRS.i1099da, IRS.n2620, IRS.understand],

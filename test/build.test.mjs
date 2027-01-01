@@ -104,4 +104,16 @@ test('year-end checklist: the worked examples and the dates hold', () => {
   assert.ok(html.includes('it is not law'));
 });
 
+test('no 1099-DA guide: the example is hand-checked and its blocks are what the checker reads', async () => {
+  const g = await import('../src/guides/no-1099-da-received.mjs');
+  const recs = g.example();
+  assert.deepEqual(recs.map((r) => [r.est, B.box8949(r)]), [[2700, 'K'], [2500, 'H+K']]);
+  // Lot 1: 1.5 ETH for 4,050 (2,700 each), held over a year. Lot 2: 1 ETH for 2,300, held seven months.
+  // Sale 1: 2,600 - 2,700 = -100 long. Sale 2, half each: 1,550 - 1,350 = 200 long; 1,550 - 1,150 = 400 short.
+  assert.deepEqual(recs.flatMap(g.linesFor).map((x) => [x.box, x.proceeds - x.basis]), [['L', -100], ['L', 200], ['I', 400]]);
+  const html = read('guides/no-1099-da-received/index.html');
+  assert.ok(html.includes('Long-term (box L): $100. Short-term (box I): $400. Together $500 on $5,700 of sales.'));
+  assert.ok(html.includes(g.SALES_CSV) && html.includes(g.RECORDS_CSV));
+});
+
 test.after(() => fs.rmSync(out, { recursive: true, force: true }));
